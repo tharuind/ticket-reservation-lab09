@@ -115,7 +115,7 @@
         <form id="booking-form" method="dialog">
             <div class="modal-heading"><div><p class="eyebrow">RESERVE YOUR PLACE</p><h2 id="booking-title">Book tickets</h2></div><button class="icon-button" value="cancel" aria-label="Close">×</button></div>
             <input name="eventId" type="hidden">
-            <label>Number of seats (1–10)<input name="seats" type="number" min="1" max="10" value="1" required></label>
+            <label>Number of seats<input name="seats" type="number" min="1" step="1" value="1" required></label>
             <p id="booking-message" class="form-message" role="alert"></p>
             <div class="modal-actions"><button class="button" value="cancel">Cancel</button><button class="button primary" type="submit" value="book">Book tickets</button></div>
         </form>
@@ -125,7 +125,7 @@
         <form id="reservation-form" method="dialog">
             <div class="modal-heading"><div><p class="eyebrow">UPDATE RESERVATION</p><h2>Change seats</h2></div><button class="icon-button" value="cancel" aria-label="Close">×</button></div>
             <input name="id" type="hidden">
-            <label>Number of seats (1–10)<input name="seats" type="number" min="1" max="10" required></label>
+            <label>Number of seats<input name="seats" type="number" min="1" step="1" required></label>
             <p id="reservation-form-message" class="form-message" role="alert"></p>
             <div class="modal-actions"><button class="button" value="cancel">Cancel</button><button id="save-reservation" class="button primary" type="submit" value="save">Update seats</button></div>
         </form>

@@ -302,7 +302,6 @@
         form.elements.eventId.value = event.id;
         $("#booking-title").textContent = `Book ${event.name}`;
         $("#booking-message").textContent = "";
-        form.elements.seats.max = 10;
         bookingDialog.showModal();
     }
 
