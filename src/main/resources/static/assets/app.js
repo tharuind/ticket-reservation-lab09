@@ -399,6 +399,7 @@
             : "Sign in to find events and manage reservations.";
         $("#full-name-field").hidden = !state.registering;
         $("#full-name-field").querySelector("input").required = state.registering;
+        $("#demo-accounts").hidden = state.registering;
         $("#auth-submit").textContent = state.registering ? "Create account" : "Sign in";
         $("#auth-toggle").textContent = state.registering
             ? "Already have an account? Sign in"
@@ -409,6 +410,14 @@
     $("#auth-toggle").addEventListener("click", () => {
         state.registering = !state.registering;
         updateAuthMode();
+    });
+    document.querySelectorAll(".demo-button").forEach((button) => {
+        button.addEventListener("click", () => {
+            authForm.elements.username.value = button.dataset.username;
+            authForm.elements.password.value = button.dataset.password;
+            authMessage.textContent = `${button.querySelector("strong").textContent} demo account selected. Click Sign in to continue.`;
+            authForm.elements.password.focus();
+        });
     });
     document.querySelectorAll(".tab").forEach((tab) => {
         tab.addEventListener("click", () => setActiveView(tab.dataset.view));

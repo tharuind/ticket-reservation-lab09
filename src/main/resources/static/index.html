@@ -26,6 +26,20 @@
                     <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
                     <button id="auth-submit" class="button primary wide" type="submit">Sign in</button>
                 </form>
+                <section id="demo-accounts" class="demo-accounts" aria-label="Demo accounts">
+                    <p class="demo-heading">Try a demo account</p>
+                    <div class="demo-buttons">
+                        <button class="demo-button" type="button" data-username="admin" data-password="admin123">
+                            <strong>Admin</strong><span>admin / admin123</span>
+                        </button>
+                        <button class="demo-button" type="button" data-username="organizer" data-password="organizer123">
+                            <strong>Organizer</strong><span>organizer / organizer123</span>
+                        </button>
+                        <button class="demo-button" type="button" data-username="customer" data-password="customer123">
+                            <strong>Customer</strong><span>customer / customer123</span>
+                        </button>
+                    </div>
+                </section>
                 <p id="auth-message" class="form-message" role="status"></p>
                 <button id="auth-toggle" class="text-button" type="button">New here? Create a customer account</button>
             </div>

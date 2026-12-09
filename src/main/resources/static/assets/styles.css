@@ -101,6 +101,13 @@ input:focus, textarea:focus { border-color: #7866c3; box-shadow: 0 0 0 3px #7866
 #auth-form, .modal form { display: grid; gap: 13px; }
 label { display: grid; gap: 6px; color: #4e4b60; font-size: 12px; font-weight: 650; }
 .form-message { min-height: 18px; margin: 0; font-size: 12px; }
+.demo-accounts { margin-top: 20px; }
+.demo-heading { margin: 0 0 9px; color: var(--muted); font-size: 11px; font-weight: 700; }
+.demo-buttons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.demo-button { display: grid; gap: 4px; min-width: 0; padding: 9px 7px; border: 1px solid var(--border); border-radius: 7px; color: #39364b; background: #fbfaff; text-align: left; }
+.demo-button:hover { border-color: #aaa3c7; background: #f4f1ff; }
+.demo-button strong { color: var(--purple); font-size: 11px; }
+.demo-button span { overflow-wrap: anywhere; color: var(--muted); font-size: 9px; line-height: 1.4; }
 .text-button { display: block; margin: 13px auto 0; border: 0; color: var(--purple); background: transparent; font-size: 12px; }
 
 .modal { width: min(100% - 28px, 480px); max-height: min(90vh, 760px); padding: 23px; border: 1px solid var(--border); border-radius: 12px; color: #24213b; box-shadow: 0 20px 70px #17132d40; }
@@ -124,4 +131,5 @@ label { display: grid; gap: 6px; color: #4e4b60; font-size: 12px; font-weight: 6
     #new-event-button { margin-left: auto; }
     .card-grid { grid-template-columns: 1fr; }
     .auth-card { padding: 23px 20px; }
+    .demo-buttons { grid-template-columns: 1fr; }
 }
