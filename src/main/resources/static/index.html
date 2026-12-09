@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#4a3b8f">
+    <title>TicketHub</title>
+    <link rel="stylesheet" href="/assets/styles.css">
+    <script src="/assets/app.js" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/" aria-label="TicketHub home"><span class="brand-mark">▰</span> TicketHub</a>
+        <div id="account" class="account" hidden></div>
+    </header>
+
+    <main>
+        <section id="auth-view" class="auth-view">
+            <div class="auth-card">
+                <p class="eyebrow">WELCOME TO TICKETHUB</p>
+                <h1 id="auth-title">Sign in</h1>
+                <p id="auth-description" class="muted">Sign in to find events and manage reservations.</p>
+                <form id="auth-form">
+                    <label>Username<input name="username" autocomplete="username" required></label>
+                    <label id="full-name-field" hidden>Full name<input name="fullName" autocomplete="name"></label>
+                    <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+                    <button id="auth-submit" class="button primary wide" type="submit">Sign in</button>
+                </form>
+                <p id="auth-message" class="form-message" role="status"></p>
+                <button id="auth-toggle" class="text-button" type="button">New here? Create a customer account</button>
+            </div>
+        </section>
+
+        <section id="app-view" hidden>
+            <nav class="tabs" aria-label="Main navigation">
+                <button class="tab active" data-view="events" type="button"><span>◉</span> Events</button>
+                <button class="tab" data-view="reservations" type="button"><span>▤</span> Reservations</button>
+                <button class="tab" data-view="jwt" type="button"><span>⚿</span> JWT</button>
+            </nav>
+
+            <section id="events-view" class="page-view">
+                <div class="toolbar">
+                    <form id="search-form" class="search-form">
+                        <label class="sr-only" for="event-search">Search events</label>
+                        <input id="event-search" name="name" placeholder="Search events...">
+                        <button class="button" type="submit">Search</button>
+                    </form>
+                    <button id="new-event-button" class="button primary" type="button" hidden>＋ New event</button>
+                </div>
+                <p id="events-message" class="notice" role="status"></p>
+                <div id="event-list" class="card-grid"></div>
+            </section>
+
+            <section id="reservations-view" class="page-view" hidden>
+                <div class="section-heading">
+                    <div><p class="eyebrow">YOUR TICKETS</p><h1>Reservations</h1></div>
+                    <button id="refresh-reservations" class="button" type="button">Refresh</button>
+                </div>
+                <p id="reservations-message" class="notice" role="status"></p>
+                <div id="reservation-list" class="card-grid"></div>
+            </section>
+
+            <section id="jwt-view" class="page-view" hidden>
+                <div class="section-heading"><div><p class="eyebrow">AUTHENTICATION</p><h1>JWT inspector</h1></div></div>
+                <div class="panel">
+                    <p class="muted">Your token is stored in this browser and sent as an Authorization: Bearer header for API requests.</p>
+                    <h2>Token</h2>
+                    <pre id="jwt-token" class="token-box"></pre>
+                    <h2>Decoded payload</h2>
+                    <pre id="jwt-payload" class="token-box"></pre>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <dialog id="event-dialog" class="modal">
+        <form id="event-form" method="dialog">
+            <div class="modal-heading"><div><p class="eyebrow">TICKETHUB</p><h2 id="event-dialog-title">New event</h2></div><button class="icon-button" value="cancel" aria-label="Close">×</button></div>
+            <input name="id" type="hidden">
+            <label>Event name<input name="name" required maxlength="120"></label>
+            <label>Venue<input name="venue" required maxlength="160"></label>
+            <label>Date and time<input name="eventDate" type="datetime-local" required></label>
+            <label>Total seats<input name="totalSeats" type="number" min="1" required></label>
+            <label>Ticket price (Rs.)<input name="ticketPrice" type="number" min="0" step="0.01" required></label>
+            <label>Description<textarea name="description" rows="3"></textarea></label>
+            <p id="event-form-message" class="form-message" role="alert"></p>
+            <div class="modal-actions"><button class="button" value="cancel">Cancel</button><button id="save-event" class="button primary" type="submit" value="save">Save event</button></div>
+        </form>
+    </dialog>
+
+    <dialog id="booking-dialog" class="modal compact">
+        <form id="booking-form" method="dialog">
+            <div class="modal-heading"><div><p class="eyebrow">RESERVE YOUR PLACE</p><h2 id="booking-title">Book tickets</h2></div><button class="icon-button" value="cancel" aria-label="Close">×</button></div>
+            <input name="eventId" type="hidden">
+            <label>Number of seats (1–10)<input name="seats" type="number" min="1" max="10" value="1" required></label>
+            <p id="booking-message" class="form-message" role="alert"></p>
+            <div class="modal-actions"><button class="button" value="cancel">Cancel</button><button class="button primary" type="submit" value="book">Book tickets</button></div>
+        </form>
+    </dialog>
+</body>
+</html>
