@@ -11,10 +11,13 @@ import org.springframework.stereotype.Service;
 import com.example.ticket_reservation.dto.AuthResponse;
 import com.example.ticket_reservation.dto.LoginRequest;
 import com.example.ticket_reservation.dto.RegisterRequest;
+import com.example.ticket_reservation.dto.UserUpdateRequest;
 import com.example.ticket_reservation.dto.UserResponse;
 import com.example.ticket_reservation.exception.ApiException;
 import com.example.ticket_reservation.model.AppUser;
 import com.example.ticket_reservation.model.Role;
+import com.example.ticket_reservation.model.ReservationStatus;
+import com.example.ticket_reservation.repository.ReservationRepository;
 import com.example.ticket_reservation.repository.UserRepository;
 import com.example.ticket_reservation.security.JwtService;
 
@@ -24,16 +27,19 @@ public class AuthService {
     private final PasswordEncoder passwordEncoder;
     private final AuthenticationManager authenticationManager;
     private final JwtService jwtService;
+    private final ReservationRepository reservationRepository;
 
     public AuthService(
             UserRepository userRepository,
             PasswordEncoder passwordEncoder,
             AuthenticationManager authenticationManager,
-            JwtService jwtService) {
+            JwtService jwtService,
+            ReservationRepository reservationRepository) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.authenticationManager = authenticationManager;
         this.jwtService = jwtService;
+        this.reservationRepository = reservationRepository;
     }
 
     public UserResponse register(RegisterRequest request) {
@@ -71,6 +77,30 @@ public class AuthService {
 
     public List<UserResponse> listUsers() {
         return userRepository.findAll().stream().map(UserResponse::from).toList();
+    }
+
+    public UserResponse updateUser(String id, UserUpdateRequest request) {
+        AppUser user = userRepository.findById(id)
+                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "User not found"));
+        user.setFullName(request.fullName());
+        user.setRole(request.role());
+        if (request.password() != null && !request.password().isBlank()) {
+            user.setPassword(passwordEncoder.encode(request.password()));
+        }
+        return UserResponse.from(userRepository.save(user));
+    }
+
+    public void deleteUser(String id, String currentUsername) {
+        AppUser user = userRepository.findById(id)
+                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "User not found"));
+        if (user.getUsername().equals(currentUsername)) {
+            throw new ApiException(HttpStatus.CONFLICT, "You cannot delete your own account");
+        }
+        if (reservationRepository.existsByCustomerUsernameAndStatus(
+                user.getUsername(), ReservationStatus.CONFIRMED)) {
+            throw new ApiException(HttpStatus.CONFLICT, "A user with confirmed reservations cannot be deleted");
+        }
+        userRepository.delete(user);
     }
 
     private AuthResponse authResponse(AppUser user) {

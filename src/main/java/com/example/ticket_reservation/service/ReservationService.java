@@ -87,4 +87,44 @@ public class ReservationService {
         }
         eventService.releaseSeats(cancelled.getEventId(), cancelled.getSeats());
     }
+
+    public ReservationResponse update(String id, int seats, String username, boolean admin) {
+        Reservation reservation = reservationRepository.findById(id)
+                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Reservation not found"));
+        if (!admin && !reservation.getCustomerUsername().equals(username)) {
+            throw new ApiException(HttpStatus.FORBIDDEN, "You can only update your own reservations");
+        }
+        if (reservation.getStatus() != ReservationStatus.CONFIRMED) {
+            throw new ApiException(HttpStatus.CONFLICT, "Only confirmed reservations can be updated");
+        }
+        if (reservation.getSeats() == seats) {
+            return ReservationResponse.from(reservation);
+        }
+
+        Event event = eventRepository.findById(reservation.getEventId())
+                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Event not found"));
+        int seatDifference = seats - reservation.getSeats();
+        if (seatDifference > 0) {
+            eventService.takeSeats(reservation.getEventId(), seatDifference);
+        }
+
+        Query query = Query.query(Criteria.where("_id").is(id)
+                .and("status").is(ReservationStatus.CONFIRMED)
+                .and("seats").is(reservation.getSeats()));
+        Update update = new Update()
+                .set("seats", seats)
+                .set("amount", event.getTicketPrice().multiply(java.math.BigDecimal.valueOf(seats)));
+        Reservation updated = mongoTemplate.findAndModify(
+                query, update, FindAndModifyOptions.options().returnNew(true), Reservation.class);
+        if (updated == null) {
+            if (seatDifference > 0) {
+                eventService.releaseSeats(reservation.getEventId(), seatDifference);
+            }
+            throw new ApiException(HttpStatus.CONFLICT, "Reservation changed while being updated; refresh and try again");
+        }
+        if (seatDifference < 0) {
+            eventService.releaseSeats(reservation.getEventId(), -seatDifference);
+        }
+        return ReservationResponse.from(updated);
+    }
 }

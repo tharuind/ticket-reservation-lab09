@@ -50,6 +50,7 @@
                 <button class="tab active" data-view="events" type="button"><span>◉</span> Events</button>
                 <button class="tab" data-view="reservations" type="button"><span>▤</span> Reservations</button>
                 <button class="tab" data-view="jwt" type="button"><span>⚿</span> JWT</button>
+                <button id="admin-tab" class="tab" data-view="admin" type="button" hidden><span>⚙</span> Admin</button>
             </nav>
 
             <section id="events-view" class="page-view">
@@ -84,6 +85,14 @@
                     <pre id="jwt-payload" class="token-box"></pre>
                 </div>
             </section>
+
+            <section id="admin-view" class="page-view" hidden>
+                <div class="section-heading"><div><p class="eyebrow">ADMINISTRATION</p><h1>Statistics</h1></div><button id="refresh-admin" class="button" type="button">Refresh</button></div>
+                <p id="admin-message" class="notice" role="status"></p>
+                <div id="stats-list" class="stats-grid"></div>
+                <div class="section-heading users-heading"><div><p class="eyebrow">ACCOUNT MANAGEMENT</p><h1>Users</h1></div><button id="new-user-button" class="button primary" type="button">＋ New user</button></div>
+                <div id="user-list" class="user-list"></div>
+            </section>
         </section>
     </main>
 
@@ -109,6 +118,29 @@
             <label>Number of seats (1–10)<input name="seats" type="number" min="1" max="10" value="1" required></label>
             <p id="booking-message" class="form-message" role="alert"></p>
             <div class="modal-actions"><button class="button" value="cancel">Cancel</button><button class="button primary" type="submit" value="book">Book tickets</button></div>
+        </form>
+    </dialog>
+
+    <dialog id="reservation-dialog" class="modal compact">
+        <form id="reservation-form" method="dialog">
+            <div class="modal-heading"><div><p class="eyebrow">UPDATE RESERVATION</p><h2>Change seats</h2></div><button class="icon-button" value="cancel" aria-label="Close">×</button></div>
+            <input name="id" type="hidden">
+            <label>Number of seats (1–10)<input name="seats" type="number" min="1" max="10" required></label>
+            <p id="reservation-form-message" class="form-message" role="alert"></p>
+            <div class="modal-actions"><button class="button" value="cancel">Cancel</button><button id="save-reservation" class="button primary" type="submit" value="save">Update seats</button></div>
+        </form>
+    </dialog>
+
+    <dialog id="user-dialog" class="modal compact">
+        <form id="user-form" method="dialog">
+            <div class="modal-heading"><div><p class="eyebrow">USER MANAGEMENT</p><h2 id="user-dialog-title">New user</h2></div><button class="icon-button" value="cancel" aria-label="Close">×</button></div>
+            <input name="id" type="hidden">
+            <label>Username<input name="username" autocomplete="username" required></label>
+            <label>Full name<input name="fullName" autocomplete="name" required></label>
+            <label>Role<select name="role" required><option value="CUSTOMER">Customer</option><option value="ORGANIZER">Organizer</option><option value="ADMIN">Admin</option></select></label>
+            <label>Password<input name="password" type="password" autocomplete="new-password"></label>
+            <p id="user-form-message" class="form-message" role="alert"></p>
+            <div class="modal-actions"><button class="button" value="cancel">Cancel</button><button id="save-user" class="button primary" type="submit" value="save">Save user</button></div>
         </form>
     </dialog>
 </body>
